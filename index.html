@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Sisterhood of the Traveling Book</title>
+<meta name="description" content="Five sisters, one book club. Library, monthly vote, reading progress, and discussion for Alison, Gina, Cassie, Megan, and Alyssa.">
+<style>
+:root{
+  --denim:#2e4a62; --denim2:#3b5f7d; --denim-soft:#dbe6ef; --cream:#faf6ee; --paper:#fffdf7;
+  --ink:#2b2b26; --muted:#6f6a5e; --accent:#b85c38; --accent-soft:#f6e3d8; --gold:#c99a3c;
+  --line:#e4dccb; --good:#3e7d4e; --radius:14px; --shadow:0 2px 10px rgba(46,74,98,.10);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.45}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif}
+a{color:var(--denim2)}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit;padding:.55rem .7rem;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+textarea{min-height:90px;resize:vertical}
+label{font-size:.85rem;font-weight:600;color:var(--denim);display:block;margin:.6rem 0 .25rem}
+header{background:linear-gradient(135deg,var(--denim),var(--denim2));color:#fff;padding:1.1rem 1rem .9rem}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1rem}
+header .wrap{padding:0}
+header h1{margin:0;font-size:clamp(1.5rem,4.5vw,2.3rem);letter-spacing:.2px}
+header p{margin:.25rem 0 0;opacity:.88;font-size:.95rem}
+.sisterbar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.8rem}
+.sisterbar span{font-size:.9rem;opacity:.92}
+.chip{border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;border-radius:999px;padding:.32rem .85rem;font-weight:600}
+.chip.on{background:#fff;color:var(--denim);border-color:#fff}
+nav{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 1px 6px rgba(46,74,98,.06)}
+nav .wrap{display:flex;gap:.25rem;overflow-x:auto;padding-top:.45rem;padding-bottom:.45rem}
+nav button{border:0;background:transparent;padding:.5rem .85rem;border-radius:999px;font-weight:600;color:var(--denim);white-space:nowrap}
+nav button.on{background:var(--denim);color:#fff}
+main{padding:1.1rem 0 3rem}
+section.page{display:none}
+section.page.on{display:block}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:1rem 1.1rem;margin-bottom:1rem}
+.card h2{margin:.1rem 0 .6rem;color:var(--denim);font-size:1.35rem}
+.card h3{margin:.2rem 0 .4rem;color:var(--denim)}
+.muted{color:var(--muted);font-size:.92rem}
+.btn{background:var(--denim);color:#fff;border:0;border-radius:10px;padding:.55rem 1rem;font-weight:700}
+.btn:hover{background:var(--denim2)}
+.btn.secondary{background:var(--denim-soft);color:var(--denim)}
+.btn.accent{background:var(--accent)}
+.btn.small{padding:.35rem .7rem;font-size:.88rem;border-radius:8px}
+.btn[disabled]{opacity:.55;cursor:default}
+.row{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center}
+.grid{display:grid;gap:1rem}
+@media(min-width:760px){.grid.two{grid-template-columns:1fr 1fr}.grid.three{grid-template-columns:1fr 1fr 1fr}}
+.pick{display:flex;gap:1.1rem;flex-wrap:wrap}
+.pick img{width:150px;max-width:42vw;border-radius:10px;box-shadow:var(--shadow);align-self:flex-start;background:var(--denim-soft)}
+.pick .info{flex:1;min-width:240px}
+.pick h2{font-size:1.7rem;margin:.1rem 0}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:.12rem .6rem;font-size:.8rem;font-weight:700;margin-right:.35rem}
+.tag.denim{background:var(--denim-soft);color:var(--denim)}
+.bar{height:12px;background:var(--denim-soft);border-radius:999px;overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--denim2),var(--gold));border-radius:999px;transition:width .3s}
+.progressline{display:grid;grid-template-columns:76px 1fr 92px;gap:.6rem;align-items:center;margin:.45rem 0;font-size:.93rem}
+.toolbar{display:grid;gap:.6rem;margin-bottom:1rem}
+@media(min-width:700px){.toolbar{grid-template-columns:2fr 1fr auto}}
+.books{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.book{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:.9rem;display:flex;flex-direction:column;gap:.45rem}
+.book .top{display:flex;gap:.75rem}
+.book img{width:64px;height:96px;object-fit:cover;border-radius:6px;background:var(--denim-soft);flex:none}
+.book .nocover{width:64px;height:96px;border-radius:6px;background:var(--denim-soft);color:var(--denim);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:1.5rem;flex:none}
+.book h3{margin:0;font-size:1.05rem;line-height:1.25}
+.book .author{color:var(--muted);font-size:.9rem}
+details.syn summary{cursor:pointer;color:var(--denim2);font-weight:600;font-size:.88rem}
+details.syn p{font-size:.9rem;margin:.4rem 0 0;color:#44423a}
+.book .marks{font-size:.82rem;color:var(--muted)}
+.book .controls{margin-top:auto;border-top:1px dashed var(--line);padding-top:.6rem;display:grid;gap:.45rem}
+.book select{padding:.4rem .5rem;font-size:.9rem}
+.checkline{display:flex;gap:.45rem;align-items:center;font-size:.9rem;font-weight:600;color:var(--denim)}
+.checkline input{width:auto}
+.ballot{display:grid;gap:.8rem}
+.ballot .item{display:flex;gap:.9rem;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:.8rem .9rem;box-shadow:var(--shadow)}
+.ballot img{width:48px;height:72px;object-fit:cover;border-radius:5px;background:var(--denim-soft);flex:none}
+.ballot .grow{flex:1;min-width:0}
+.votebtn{border:2px solid var(--denim);background:#fff;color:var(--denim);border-radius:999px;padding:.45rem 1rem;font-weight:800;white-space:nowrap}
+.votebtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.tally{font-weight:800;color:var(--denim)}
+.whovoted{font-size:.85rem;color:var(--muted)}
+.topic{border-left:4px solid var(--gold)}
+.answer{background:#fff;border:1px solid var(--line);border-radius:10px;padding:.7rem .85rem;margin:.55rem 0}
+.answer b{color:var(--denim)}
+.answer p{margin:.3rem 0 0;white-space:pre-wrap}
+.hidden-note{background:var(--accent-soft);border-radius:10px;padding:.7rem .9rem;font-size:.93rem}
+#toast{position:fixed;left:50%;bottom:1.1rem;transform:translateX(-50%) translateY(20px);background:var(--denim);color:#fff;padding:.65rem 1.1rem;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center;box-shadow:var(--shadow)}
+#toast.show{opacity:1;transform:translateX(-50%)}
+#toast.err{background:#9c3324}
+.loading{text-align:center;padding:3rem 1rem;color:var(--muted)}
+footer{color:var(--muted);font-size:.85rem;text-align:center;padding:1.5rem 1rem 2.5rem}
+.sliderrow{display:flex;gap:.8rem;align-items:center}
+.sliderrow input[type=range]{flex:1;padding:0}
+.sliderrow input[type=number]{width:84px}
+.help{background:var(--denim-soft);border-radius:10px;padding:.75rem .95rem;font-size:.92rem;color:var(--denim)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>📚 The Sisterhood of the Traveling Book</h1>
+    <p>Five sisters, one book club — Alison · Gina · Cassie · Megan · Alyssa</p>
+    <div class="sisterbar" id="sisterbar"><span>Who are you?</span></div>
+  </div>
+</header>
+<nav><div class="wrap" id="nav">
+  <button data-page="home" class="on">Home</button>
+  <button data-page="library">Library</button>
+  <button data-page="vote">Monthly Vote</button>
+  <button data-page="progress">Reading Progress</button>
+  <button data-page="discussion">Discussion</button>
+  <button data-page="admin">Club Admin</button>
+</div></nav>
+<main class="wrap">
+  <div id="loading" class="loading">Opening the book nook…</div>
+  <section class="page" id="page-home"></section>
+  <section class="page" id="page-library"></section>
+  <section class="page" id="page-vote"></section>
+  <section class="page" id="page-progress"></section>
+  <section class="page" id="page-discussion"></section>
+  <section class="page" id="page-admin"></section>
+</main>
+<footer>The Sisterhood of the Traveling Book · Anyone with this link can view and edit — pick your name up top so your votes, progress, and answers are yours.</footer>
+<div id="toast" role="status"></div>
+
+<script>
+"use strict";
+const API = "https://c--e402ba05-21d8-4fd1-954e-d3e90ebd55d1-prod.lovable.cloud/rest/v1/";
+const KEY = "sb_publishable_9yJn17Rgghv1ucqmfDyF_g_vuBPvFZE";
+const SISTERS = ["Alison","Gina","Cassie","Megan","Alyssa"];
+const state = {
+  sister: localStorage.getItem("sisterhood-sister") || "",
+  books: [], bookById: {}, settings: null, picks: [], votes: [], ballot: [],
+  carry: null, marks: [], progress: [], questions: [], answers: [], answersHidden: false,
+  month: currentMonth(), libQuery: "", libGenre: ""
+};
+function currentMonth(d){ d = d || new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0"); }
+function nextMonth(m){ const [y,mo] = m.split("-").map(Number); return currentMonth(new Date(y, mo, 1)); }
+function monthLabel(m){ const [y,mo] = m.split("-").map(Number); return new Date(y, mo-1, 1).toLocaleDateString(undefined,{month:"long",year:"numeric"}); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function slug(s){ return String(s||"").toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,""); }
+let toastTimer;
+function toast(msg, err){
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.className = "show" + (err ? " err" : "");
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>{ t.className=""; }, 3400);
+}
+async function api(path, opts){
+  opts = opts || {};
+  const res = await fetch(API + path, {
+    method: opts.method || "GET",
+    headers: Object.assign({
+      "apikey": KEY, "Authorization": "Bearer " + KEY,
+      "Content-Type": "application/json"
+    }, opts.headers || {}),
+    body: opts.body != null ? JSON.stringify(opts.body) : undefined
+  });
+  const text = await res.text();
+  let data = null; try { data = text ? JSON.parse(text) : null; } catch(e) {}
+  if (!res.ok) throw new Error((data && (data.message || data.hint || data.code)) || ("Request failed (" + res.status + ")"));
+  return data;
+}
+function needSister(){
+  if (state.sister) return true;
+  toast("Pick your name up top first 💙", true);
+  window.scrollTo({top:0, behavior:"smooth"});
+  return false;
+}
+function currentPick(){
+  if (!state.settings) return null;
+  return state.picks.find(p => p.book_id === state.settings.current_book_id && p.status === "reading")
+      || state.picks.find(p => p.book_id === state.settings.current_book_id) || null;
+}
+function currentBook(){
+  return state.settings ? state.bookById[state.settings.current_book_id] : null;
+}
+function coverImg(book, cls){
+  if (book && book.cover_url) return '<img class="'+(cls||"")+'" src="'+esc(book.cover_url)+'" alt="Cover of '+esc(book.title)+'" loading="lazy" onerror="this.outerHTML=\'<div class=&quot;nocover&quot;>📖</div>\'">';
+  return '<div class="nocover">📖</div>';
+}
+function fmtMeeting(iso){
+  const d = new Date(iso);
+  const opts = {weekday:"long", month:"long", day:"numeric", hour:"numeric", minute:"2-digit"};
+  const local = d.toLocaleString(undefined, opts);
+  const et = d.toLocaleString(undefined, Object.assign({timeZone:"America/New_York"}, opts));
+  const ct = d.toLocaleString(undefined, Object.assign({timeZone:"America/Chicago"}, opts));
+  return {local, et, ct};
+}
+/* ---------- sister picker + nav ---------- */
+function renderSisterBar(){
+  const bar = document.getElementById("sisterbar");
+  bar.innerHTML = "<span>" + (state.sister ? "Hi, " + esc(state.sister) + "! You're reading as:" : "Who are you?") + "</span>" +
+    SISTERS.map(s => '<button class="chip' + (s===state.sister?" on":"") + '" data-sister="'+s+'">'+s+"</button>").join("");
+  bar.querySelectorAll("[data-sister]").forEach(b => b.onclick = () => {
+    state.sister = b.dataset.sister;
+    localStorage.setItem("sisterhood-sister", state.sister);
+    renderSisterBar(); renderAll();
+    toast("Hi " + state.sister + "! 💙");
+  });
+}
+document.getElementById("nav").addEventListener("click", e => {
+  const btn = e.target.closest("button[data-page]"); if (!btn) return;
+  document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b===btn));
+  document.querySelectorAll("section.page").forEach(s => s.classList.toggle("on", s.id === "page-"+btn.dataset.page));
+  window.scrollTo({top:0});
+});
+function goPage(page){ document.querySelector('#nav button[data-page="'+page+'"]').click(); }
+
+/* ---------- data loading ---------- */
+async function loadAll(){
+  const m = state.month;
+  const [books, settings, picks, votes, ballot, carry, marks] = await Promise.all([
+    api("books?select=*&order=title.asc&limit=1000"),
+    api("club_settings?select=*&id=eq.1"),
+    api("club_picks?select=*&order=month.desc&limit=100"),
+    api("votes?select=*&month=eq." + m + "&limit=1000"),
+    api("ballot_entries?select=*&month=eq." + m + "&limit=1000"),
+    api("monthly_carryovers?select=*&month=eq." + m),
+    api("book_marks?select=*&limit=1000")
+  ]);
+  state.books = books; state.bookById = {};
+  books.forEach(b => state.bookById[b.id] = b);
+  state.settings = settings[0] || null;
+  state.picks = picks; state.votes = votes; state.ballot = ballot;
+  state.carry = carry[0] || null; state.marks = marks;
+  await seedCarriedVotes();
+  const book = currentBook();
+  if (book){
+    const reveal = answersRevealed();
+    state.answersHidden = !reveal;
+    const [progress, questions, answers] = await Promise.all([
+      api("reading_progress?select=*&book_id=eq." + book.id + "&limit=100"),
+      api("discussion_questions?select=*&book_id=eq." + book.id + "&order=created_at.asc&limit=100"),
+      reveal
+        ? api("discussion_answers?select=*&book_id=eq." + book.id + "&limit=1000")
+        : api("discussion_answers?select=id,book_id,topic_key,question_id,sister&book_id=eq." + book.id + "&limit=1000")
+    ]);
+    state.progress = progress; state.questions = questions; state.answers = answers;
+  }
+}
+function answersRevealed(){
+  const at = state.settings && state.settings.next_meeting_at;
+  if (!at) return true;
+  return new Date(at).getTime() <= Date.now();
+}
+/* Carried-over votes arrive pre-filled: insert any carried vote that isn't
+   already a real vote this month (once per browser, so un-voting sticks). */
+async function seedCarriedVotes(){
+  const carry = state.carry;
+  if (!carry || !Array.isArray(carry.carried_votes) || !carry.carried_votes.length) return;
+  const flag = "sisterhood-carried-seeded-" + state.month;
+  if (localStorage.getItem(flag)) return;
+  const have = new Set(state.votes.map(v => v.sister + "|" + v.book_id));
+  const missing = carry.carried_votes.filter(v => v && v.sister && v.book_id && !have.has(v.sister + "|" + v.book_id));
+  if (missing.length){
+    try {
+      const inserted = await api("votes", {method:"POST", headers:{"Prefer":"return=representation"},
+        body: missing.map(v => ({month: state.month, sister: v.sister, book_id: v.book_id}))});
+      if (Array.isArray(inserted)) state.votes = state.votes.concat(inserted);
+    } catch(e) { /* another sister may have seeded first; reload votes */
+      try { state.votes = await api("votes?select=*&month=eq." + state.month + "&limit=1000"); } catch(_){}
+    }
+  }
+  localStorage.setItem(flag, "1");
+}
+async function refreshVotes(){
+  state.votes = await api("votes?select=*&month=eq." + state.month + "&limit=1000");
+}
+
+/* ---------- Home ---------- */
+function renderHome(){
+  const el = document.getElementById("page-home");
+  const book = currentBook(), pick = currentPick();
+  if (!book){ el.innerHTML = '<div class="card"><h2>No current pick yet</h2><p class="muted">Set one in Club Admin.</p></div>'; return; }
+  const total = (pick && pick.total_chapters) || 0;
+  const progBy = {}; state.progress.forEach(p => progBy[p.sister] = p);
+  const finishedCount = SISTERS.filter(s => progBy[s] && (progBy[s].finished || (total && progBy[s].current_chapter >= total))).length;
+  const voters = [...new Set(state.votes.map(v => v.sister))];
+  let meetingHtml = '<p class="muted">No video call scheduled yet — set one in Club Admin.</p>';
+  if (state.settings.next_meeting_at){
+    const f = fmtMeeting(state.settings.next_meeting_at);
+    meetingHtml = "<p><b>" + esc(f.local) + "</b> <span class='muted'>(your time)</span><br>" +
+      "<span class='muted'>Eastern: " + esc(f.et) + " · Central (Alyssa): " + esc(f.ct) + "</span></p>" +
+      (state.settings.meeting_link ? '<p><a href="' + esc(state.settings.meeting_link) + '" target="_blank" rel="noopener">Join the video call →</a></p>' : "");
+  }
+  el.innerHTML =
+    '<div class="card"><span class="tag">Now reading' + (pick ? " · " + esc(monthLabel(pick.month)) : "") + '</span>' +
+      '<div class="pick" style="margin-top:.6rem">' + coverImg(book) +
+      '<div class="info"><h2>' + esc(book.title) + '</h2>' +
+      '<p class="muted" style="margin:.1rem 0">by ' + esc(book.author) +
+        (book.genre ? " · " + esc(book.genre) : "") + (book.published_year ? " · " + book.published_year : "") +
+        (total ? " · " + total + " chapters" : "") + "</p>" +
+      (book.synopsis ? "<p>" + esc(book.synopsis) + "</p>" : "") +
+      '<div class="row"><button class="btn small" onclick="goPage(\'progress\')">Update my progress</button>' +
+      '<button class="btn small secondary" onclick="goPage(\'discussion\')">Discussion</button></div>' +
+      "</div></div></div>" +
+    '<div class="grid two">' +
+      '<div class="card"><h3>📞 Next video call</h3>' + meetingHtml + "</div>" +
+      '<div class="card"><h3>🗳️ ' + esc(monthLabel(state.month)) + ' vote</h3>' +
+        "<p>" + state.votes.length + " vote" + (state.votes.length===1?"":"s") + " cast" +
+        (voters.length ? " by " + esc(voters.join(", ")) : " so far") + ".</p>" +
+        '<button class="btn small" onclick="goPage(\'vote\')">Vote for next book</button></div>' +
+    "</div>" +
+    '<div class="card"><h3>📖 Reading progress</h3>' +
+      SISTERS.map(s => {
+        const p = progBy[s], ch = p ? p.current_chapter : 0;
+        const pct = total ? Math.min(100, Math.round(ch/total*100)) : 0;
+        return '<div class="progressline"><b>' + s + '</b><div class="bar"><i style="width:' + pct + '%"></i></div>' +
+          "<span>" + (total ? "Ch. " + ch + " of " + total : "—") + (p && (p.finished || (total && ch>=total)) ? " ✓" : "") + "</span></div>";
+      }).join("") +
+      '<p class="muted">' + finishedCount + " of 5 sisters finished.</p></div>" +
+    pastPicksHtml();
+}
+function pastPicksHtml(){
+  const past = state.picks.filter(p => p.status === "finished");
+  if (!past.length) return "";
+  return '<div class="card"><h3>🏁 Past club picks</h3>' + past.map(p => {
+    const b = state.bookById[p.book_id];
+    return "<p style='margin:.35rem 0'><b>" + esc(b ? b.title : "Unknown book") + "</b>" +
+      (b ? " by " + esc(b.author) : "") + ' <span class="muted">· ' + esc(monthLabel(p.month)) + "</span></p>";
+  }).join("") + "</div>";
+}
+/* ---------- Library ---------- */
+function myMark(bookId){ return state.marks.find(mk => mk.book_id === bookId && mk.sister === state.sister); }
+function renderLibrary(){
+  const el = document.getElementById("page-library");
+  const genres = [...new Set(state.books.map(b => b.genre).filter(Boolean))].sort();
+  el.innerHTML =
+    '<div class="card"><h2>Library</h2><p class="muted">' + state.books.length +
+      ' books the five of us have gathered. Search, mark what you\'ve read, and add favorites to this month\'s ballot.</p>' +
+      '<div class="toolbar">' +
+        '<input id="lib-search" type="search" placeholder="Search title or author…" value="' + esc(state.libQuery) + '">' +
+        '<select id="lib-genre"><option value="">All genres</option>' +
+          genres.map(g => '<option' + (g===state.libGenre?" selected":"") + '>' + esc(g) + "</option>").join("") + "</select>" +
+        '<button class="btn" id="lib-add-toggle">+ Add a book</button>' +
+      "</div>" +
+      '<div id="add-book" style="display:none"></div>' +
+      '<div class="books" id="lib-grid"></div>' +
+      '<p class="muted" id="lib-count"></p></div>';
+  const search = document.getElementById("lib-search");
+  search.oninput = () => { state.libQuery = search.value; renderBookGrid(); };
+  document.getElementById("lib-genre").onchange = e => { state.libGenre = e.target.value; renderBookGrid(); };
+  document.getElementById("lib-add-toggle").onclick = () => {
+    const box = document.getElementById("add-book");
+    if (box.style.display !== "none"){ box.style.display = "none"; return; }
+    box.style.display = "block";
+    box.innerHTML =
+      '<div class="help" style="margin-bottom:.8rem">Adding as <b>' + esc(state.sister || "(pick your name up top)") + "</b></div>" +
+      '<div class="grid two"><div><label>Title *</label><input id="nb-title"></div>' +
+      '<div><label>Author *</label><input id="nb-author"></div></div>' +
+      '<div class="grid three"><div><label>Genre</label><input id="nb-genre" list="genre-list"><datalist id="genre-list">' +
+        genres.map(g => "<option>" + esc(g) + "</option>").join("") + "</datalist></div>" +
+      '<div><label>Series</label><input id="nb-series"></div>' +
+      '<div><label>Series #</label><input id="nb-series-order" type="number" min="1"></div></div>' +
+      '<div class="grid two"><div><label>Published year</label><input id="nb-year" type="number"></div>' +
+      '<div><label>Cover image URL</label><input id="nb-cover" placeholder="https://…"></div></div>' +
+      '<label>Synopsis</label><textarea id="nb-synopsis" placeholder="A sentence or two about the book…"></textarea>' +
+      '<p><button class="btn accent" id="nb-save">Add to library</button></p>';
+    document.getElementById("nb-save").onclick = addBook;
+  };
+  renderBookGrid();
+}
+async function addBook(){
+  if (!needSister()) return;
+  const val = id => document.getElementById(id).value.trim();
+  const title = val("nb-title"), author = val("nb-author");
+  if (!title || !author){ toast("Title and author are required", true); return; }
+  const body = {
+    title, author,
+    genre: val("nb-genre") || null,
+    series: val("nb-series") || null,
+    series_order: val("nb-series-order") ? Number(val("nb-series-order")) : null,
+    published_year: val("nb-year") ? Number(val("nb-year")) : null,
+    cover_url: val("nb-cover") || null,
+    synopsis: val("nb-synopsis") || null,
+    added_by: state.sister, topics: []
+  };
+  try {
+    const rows = await api("books", {method:"POST", headers:{"Prefer":"return=representation"}, body});
+    const book = rows[0];
+    state.books.push(book); state.books.sort((a,b)=>a.title.localeCompare(b.title));
+    state.bookById[book.id] = book;
+    toast("Added “" + title + "” 📚");
+    renderLibrary();
+  } catch(e){ toast("Couldn't add book: " + e.message, true); }
+}
+function renderBookGrid(){
+  const grid = document.getElementById("lib-grid"); if (!grid) return;
+  const q = state.libQuery.toLowerCase();
+  const list = state.books.filter(b =>
+    (!state.libGenre || b.genre === state.libGenre) &&
+    (!q || b.title.toLowerCase().includes(q) || (b.author||"").toLowerCase().includes(q)));
+  document.getElementById("lib-count").textContent = "Showing " + list.length + " of " + state.books.length + " books";
+  const onBallot = new Set(ballotBookIds());
+  grid.innerHTML = list.map(b => {
+    const mine = myMark(b.id);
+    const others = state.marks.filter(mk => mk.book_id === b.id && mk.sister !== state.sister && mk.status);
+    const statusLabel = {read:"read it", want:"wants to read", not_read:"hasn't read"};
+    return '<div class="book"><div class="top">' + coverImg(b) +
+      '<div><h3>' + esc(b.title) + '</h3><div class="author">by ' + esc(b.author) + "</div>" +
+      (b.genre ? '<span class="tag denim">' + esc(b.genre) + "</span>" : "") +
+      (b.series ? '<div class="marks">' + esc(b.series) + (b.series_order ? " #" + b.series_order : "") + "</div>" : "") +
+      (b.added_by ? '<div class="marks">Added by ' + esc(b.added_by) + "</div>" : "") +
+      "</div></div>" +
+      (b.synopsis ? '<details class="syn"><summary>Synopsis</summary><p>' + esc(b.synopsis) + "</p></details>" : "") +
+      (others.length ? '<div class="marks">' + others.map(mk => esc(mk.sister) + " " + (statusLabel[mk.status]||mk.status) + (mk.reread_ok ? " (reread OK)" : "")).join(" · ") + "</div>" : "") +
+      '<div class="controls">' +
+        '<select data-mark="' + b.id + '" aria-label="My reading status for ' + esc(b.title) + '">' +
+          '<option value="">— my status —</option>' +
+          ["want","read","not_read"].map(s => '<option value="' + s + '"' + (mine && mine.status===s ? " selected":"") + ">" +
+            ({want:"Want to read",read:"Read it",not_read:"Haven't read"})[s] + "</option>").join("") +
+        "</select>" +
+        '<label class="checkline"><input type="checkbox" data-reread="' + b.id + '"' + (mine && mine.reread_ok ? " checked":"") + "> OK to reread</label>" +
+        '<button class="btn small secondary" data-ballot="' + b.id + '"' + (onBallot.has(b.id) ? " disabled":"") + ">" +
+          (onBallot.has(b.id) ? "✓ On " + monthLabel(state.month) + " ballot" : "Add to ballot") + "</button>" +
+      "</div></div>";
+  }).join("") || '<p class="muted">No books match that search.</p>';
+  grid.querySelectorAll("[data-mark]").forEach(sel => sel.onchange = () => saveMark(sel.dataset.mark, {status: sel.value || null}));
+  grid.querySelectorAll("[data-reread]").forEach(cb => cb.onchange = () => saveMark(cb.dataset.reread, {reread_ok: cb.checked}));
+  grid.querySelectorAll("[data-ballot]").forEach(btn => btn.onclick = () => addToBallot(btn.dataset.ballot));
+}
+async function saveMark(bookId, patch){
+  if (!needSister()){ renderBookGrid(); return; }
+  const existing = myMark(bookId);
+  try {
+    if (existing){
+      const rows = await api("book_marks?id=eq." + existing.id, {method:"PATCH",
+        headers:{"Prefer":"return=representation"},
+        body: Object.assign({}, patch, {updated_at: new Date().toISOString()})});
+      Object.assign(existing, rows[0] || patch);
+    } else {
+      const rows = await api("book_marks", {method:"POST", headers:{"Prefer":"return=representation"},
+        body: Object.assign({book_id: bookId, sister: state.sister, status: null, reread_ok: false}, patch)});
+      state.marks.push(rows[0]);
+    }
+    toast("Saved ✓");
+  } catch(e){ toast("Couldn't save: " + e.message, true); renderBookGrid(); }
+}
+async function addToBallot(bookId){
+  if (!needSister()) return;
+  try {
+    const rows = await api("ballot_entries", {method:"POST", headers:{"Prefer":"return=representation"},
+      body: {month: state.month, book_id: bookId, added_by: state.sister}});
+    state.ballot.push(rows[0]);
+    toast("On the " + monthLabel(state.month) + " ballot 🗳️");
+    renderBookGrid(); renderVote();
+  } catch(e){ toast("Couldn't add to ballot: " + e.message, true); }
+}
+
+/* ---------- Monthly Vote ---------- */
+function ballotBookIds(){
+  const ids = new Set();
+  state.ballot.forEach(e => ids.add(e.book_id));
+  if (state.carry && Array.isArray(state.carry.book_ids)) state.carry.book_ids.forEach(id => ids.add(id));
+  state.votes.forEach(v => ids.add(v.book_id)); /* never hide a book that has votes */
+  return [...ids].filter(id => state.bookById[id]);
+}
+function renderVote(){
+  const el = document.getElementById("page-vote");
+  const ids = ballotBookIds();
+  const carriedPairs = new Set(((state.carry && state.carry.carried_votes) || []).map(v => v.sister + "|" + v.book_id));
+  const carriedBooks = new Set((state.carry && state.carry.book_ids) || []);
+  const rows = ids.map(id => {
+    const vs = state.votes.filter(v => v.book_id === id);
+    return {book: state.bookById[id], votes: vs};
+  }).sort((a,b) => b.votes.length - a.votes.length || a.book.title.localeCompare(b.book.title));
+  el.innerHTML =
+    '<div class="card"><h2>🗳️ ' + esc(monthLabel(state.month)) + ' vote</h2>' +
+    '<div class="help">Vote for as many books as you\'d happily read — tap again to take a vote back. ' +
+    'Books carried over from last month arrive with their votes pre-filled. ' +
+    'Add more choices from the <a href="#" id="vote-to-lib">Library</a> with “Add to ballot.” ' +
+    'When the month wraps up, use “Start next month” in Club Admin: the top 3 unpicked books carry over with their votes, and the leaderboard resets.</div>' +
+    (rows.length ? '<div class="ballot" style="margin-top:1rem">' + rows.map(({book, votes}) => {
+        const mine = votes.some(v => v.sister === state.sister);
+        return '<div class="item">' + coverImg(book) +
+          '<div class="grow"><b class="serif">' + esc(book.title) + "</b> " +
+            (carriedBooks.has(book.id) ? '<span class="tag">carried over</span>' : "") +
+            '<div class="muted">by ' + esc(book.author) + (book.genre ? " · " + esc(book.genre) : "") + "</div>" +
+            '<div><span class="tally">' + votes.length + " vote" + (votes.length===1?"":"s") + "</span>" +
+            (votes.length ? ' <span class="whovoted">— ' + votes.map(v => esc(v.sister) + (carriedPairs.has(v.sister+"|"+v.book_id) ? " (carried)" : "")).join(", ") + "</span>" : "") +
+            "</div></div>" +
+          '<button class="votebtn' + (mine?" on":"") + '" data-vote="' + book.id + '">' + (mine ? "✓ Voted" : "Vote") + "</button></div>";
+      }).join("") + "</div>"
+      : '<p style="margin-top:1rem">The ballot is empty right now. Head to the Library and tap “Add to ballot” on a book you\'d love to read together.</p>') +
+    "</div>";
+  const link = document.getElementById("vote-to-lib");
+  if (link) link.onclick = e => { e.preventDefault(); goPage("library"); };
+  el.querySelectorAll("[data-vote]").forEach(btn => btn.onclick = () => toggleVote(btn.dataset.vote));
+}
+async function toggleVote(bookId){
+  if (!needSister()) return;
+  const mine = state.votes.find(v => v.book_id === bookId && v.sister === state.sister);
+  try {
+    if (mine){
+      await api("votes?id=eq." + mine.id, {method:"DELETE"});
+      state.votes = state.votes.filter(v => v.id !== mine.id);
+      toast("Vote taken back");
+    } else {
+      const rows = await api("votes", {method:"POST", headers:{"Prefer":"return=representation"},
+        body: {month: state.month, sister: state.sister, book_id: bookId}});
+      state.votes.push(rows[0]);
+      toast("Vote counted 🗳️");
+    }
+    renderVote(); renderHome();
+  } catch(e){
+    toast("Couldn't save vote: " + e.message, true);
+    try { await refreshVotes(); renderVote(); } catch(_){}
+  }
+}
+/* ---------- Reading Progress ---------- */
+function renderProgress(){
+  const el = document.getElementById("page-progress");
+  const book = currentBook(), pick = currentPick();
+  if (!book){ el.innerHTML = '<div class="card"><h2>No current pick yet</h2></div>'; return; }
+  const total = (pick && pick.total_chapters) || 0;
+  const progBy = {}; state.progress.forEach(p => progBy[p.sister] = p);
+  const mine = progBy[state.sister];
+  const myCh = mine ? mine.current_chapter : 0;
+  el.innerHTML =
+    '<div class="card"><h2>📖 Reading progress</h2>' +
+    '<p class="muted"><b>' + esc(book.title) + "</b> by " + esc(book.author) +
+      (total ? " · " + total + " chapters" : " · chapter count not set (Club Admin)") + "</p>" +
+    SISTERS.map(s => {
+      const p = progBy[s], ch = p ? p.current_chapter : 0;
+      const pct = total ? Math.min(100, Math.round(ch/total*100)) : 0;
+      const done = p && (p.finished || (total && ch >= total));
+      return '<div class="progressline"><b>' + s + (s===state.sister?" (you)":"") + '</b>' +
+        '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
+        "<span>" + (done ? "Finished ✓" : total ? "Ch. " + ch + " of " + total : "—") + "</span></div>";
+    }).join("") + "</div>" +
+    '<div class="card"><h3>Your chapter' + (state.sister ? ", " + esc(state.sister) : "") + "</h3>" +
+    (state.sister
+      ? '<div class="sliderrow"><button class="btn small secondary" id="ch-minus">−</button>' +
+        '<input type="range" id="ch-range" min="0" max="' + (total||0) + '" value="' + myCh + '">' +
+        '<input type="number" id="ch-num" min="0" max="' + (total||0) + '" value="' + myCh + '">' +
+        '<button class="btn small secondary" id="ch-plus">+</button></div>' +
+        '<p class="muted" id="ch-label"></p>' +
+        '<button class="btn" id="ch-save">Save my progress</button>'
+      : '<p class="muted">Pick your name up top to update your chapter.</p>') +
+    "</div>";
+  if (!state.sister) return;
+  const range = document.getElementById("ch-range"), num = document.getElementById("ch-num"),
+        label = document.getElementById("ch-label");
+  const sync = v => {
+    v = Math.max(0, Math.min(total || 0, Number(v) || 0));
+    range.value = v; num.value = v;
+    label.textContent = total
+      ? (v >= total ? "Finished! 🎉" : "Chapter " + v + " of " + total + " (" + Math.round(v/total*100) + "%)")
+      : "Chapter " + v;
+  };
+  range.oninput = () => sync(range.value);
+  num.oninput = () => sync(num.value);
+  document.getElementById("ch-minus").onclick = () => sync(Number(num.value) - 1);
+  document.getElementById("ch-plus").onclick = () => sync(Number(num.value) + 1);
+  sync(myCh);
+  document.getElementById("ch-save").onclick = async () => {
+    const ch = Math.max(0, Math.min(total || Number(num.value) || 0, Number(num.value) || 0));
+    const body = {book_id: book.id, sister: state.sister, current_chapter: ch,
+                  total_chapters: total || null, finished: !!(total && ch >= total),
+                  updated_at: new Date().toISOString()};
+    try {
+      if (mine){
+        const rows = await api("reading_progress?id=eq." + mine.id, {method:"PATCH",
+          headers:{"Prefer":"return=representation"}, body});
+        Object.assign(mine, rows[0] || body);
+      } else {
+        const rows = await api("reading_progress", {method:"POST",
+          headers:{"Prefer":"return=representation"}, body});
+        state.progress.push(rows[0]);
+      }
+      toast(body.finished ? "Finished! 🎉" : "Progress saved ✓");
+      renderProgress(); renderHome();
+    } catch(e){ toast("Couldn't save progress: " + e.message, true); }
+  };
+}
+
+/* ---------- Discussion ---------- */
+function answersFor(topicKey, questionId){
+  return state.answers.filter(a => questionId ? a.question_id === questionId : (!a.question_id && a.topic_key === topicKey));
+}
+function renderDiscussion(){
+  const el = document.getElementById("page-discussion");
+  const book = currentBook();
+  if (!book){ el.innerHTML = '<div class="card"><h2>No current pick yet</h2></div>'; return; }
+  const topics = Array.isArray(book.topics) ? book.topics : [];
+  const revealNote = state.answersHidden
+    ? '<div class="hidden-note">🔒 Sisters\' answers stay hidden until call day (' +
+      esc(fmtMeeting(state.settings.next_meeting_at).local) + ') so nobody gets spoiled. ' +
+      'You can still write and edit your own answers below.</div>'
+    : "";
+  const block = (title, question, topicKey, questionId, addedBy) => {
+    const answers = answersFor(topicKey, questionId);
+    const mine = answers.find(a => a.sister === state.sister);
+    const others = answers.filter(a => a.sister !== state.sister);
+    let othersHtml;
+    if (state.answersHidden){
+      othersHtml = '<p class="muted">' + others.length + " sister" + (others.length===1?" has":"s have") +
+        " answered — answers reveal on call day.</p>";
+    } else {
+      othersHtml = others.map(a =>
+        '<div class="answer"><b>' + esc(a.sister) + "</b><p>" + esc(a.answer) + "</p></div>").join("") ||
+        '<p class="muted">No other answers yet.</p>';
+    }
+    return '<div class="card topic"><h3>' + esc(title) + "</h3>" +
+      (addedBy ? '<p class="muted" style="margin:0">Added by ' + esc(addedBy) + "</p>" : "") +
+      "<p>" + esc(question) + "</p>" + othersHtml +
+      (state.sister
+        ? '<label>Your answer, ' + esc(state.sister) + "</label>" +
+          '<textarea data-answer="' + esc(topicKey) + '" data-qid="' + esc(questionId || "") + '" ' +
+          'data-title="' + esc(title) + '" data-prompt="' + esc(question) + '" ' +
+          'placeholder="Write your thoughts…">' + esc(mine && mine.answer ? mine.answer : "") + "</textarea>" +
+          '<p><button class="btn small" data-save-answer="' + esc(topicKey) + '">Save my answer</button></p>'
+        : '<p class="muted">Pick your name up top to add your answer.</p>') +
+      "</div>";
+  };
+  el.innerHTML =
+    '<div class="card"><h2>💬 Discussion</h2><p class="muted"><b>' + esc(book.title) + "</b> by " +
+    esc(book.author) + " — six topics, plus anything you sisters add.</p>" + revealNote + "</div>" +
+    topics.map(t => block(t.title, t.question, slug(t.title), null, null)).join("") +
+    state.questions.map(q => block(q.title, q.question, q.id, q.id, q.sister)).join("") +
+    '<div class="card"><h3>Add a question</h3>' +
+    '<label>Title</label><input id="dq-title" placeholder="e.g. That ending?!">' +
+    '<label>Question</label><textarea id="dq-question" placeholder="What do you want to ask your sisters?"></textarea>' +
+    '<p><button class="btn accent" id="dq-save">Add question</button></p></div>';
+  el.querySelectorAll("[data-save-answer]").forEach(btn => btn.onclick = () => saveAnswer(btn));
+  document.getElementById("dq-save").onclick = addQuestion;
+}
+async function saveAnswer(btn){
+  if (!needSister()) return;
+  const ta = btn.closest(".card").querySelector("textarea[data-answer]");
+  const topicKey = ta.dataset.answer, qid = ta.dataset.qid || null;
+  const existing = answersFor(topicKey, qid).find(a => a.sister === state.sister);
+  const body = {
+    book_id: currentBook().id, topic_key: topicKey, question_id: qid,
+    sister: state.sister, prompt: ta.dataset.prompt, prompt_title: ta.dataset.title,
+    answer: ta.value, updated_at: new Date().toISOString()
+  };
+  try {
+    if (existing){
+      const rows = await api("discussion_answers?id=eq." + existing.id, {method:"PATCH",
+        headers:{"Prefer":"return=representation"}, body});
+      Object.assign(existing, rows[0] || body);
+    } else {
+      const rows = await api("discussion_answers", {method:"POST",
+        headers:{"Prefer":"return=representation"}, body});
+      state.answers.push(rows[0]);
+    }
+    toast("Answer saved ✓");
+  } catch(e){ toast("Couldn't save answer: " + e.message, true); }
+}
+async function addQuestion(){
+  if (!needSister()) return;
+  const title = document.getElementById("dq-title").value.trim();
+  const question = document.getElementById("dq-question").value.trim();
+  if (!title || !question){ toast("Give your question a title and the question itself", true); return; }
+  try {
+    const rows = await api("discussion_questions", {method:"POST",
+      headers:{"Prefer":"return=representation"},
+      body: {book_id: currentBook().id, sister: state.sister, title, question}});
+    state.questions.push(rows[0]);
+    toast("Question added 💬");
+    renderDiscussion();
+  } catch(e){ toast("Couldn't add question: " + e.message, true); }
+}
+/* ---------- Club Admin ---------- */
+function toLocalInput(iso){
+  if (!iso) return "";
+  const d = new Date(iso), pad = n => String(n).padStart(2,"0");
+  return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()) + "T" + pad(d.getHours()) + ":" + pad(d.getMinutes());
+}
+function renderAdmin(){
+  const el = document.getElementById("page-admin");
+  const book = currentBook(), pick = currentPick();
+  const sorted = [...state.books].sort((a,b)=>a.title.localeCompare(b.title));
+  el.innerHTML =
+    '<div class="card"><h2>🛠️ Club Admin</h2><p class="muted">Anyone with the link can use these — same as the old site. Changes save right away for all five sisters.</p></div>' +
+
+    '<div class="card"><h3>📞 Next video call</h3>' +
+    '<label>Date &amp; time (your local time)</label>' +
+    '<input type="datetime-local" id="ad-meeting" value="' + toLocalInput(state.settings && state.settings.next_meeting_at) + '">' +
+    '<label>Meeting link</label>' +
+    '<input id="ad-link" placeholder="https://…" value="' + esc((state.settings && state.settings.meeting_link) || "") + '">' +
+    '<p class="muted">While a future call is set, discussion answers stay hidden until call day.</p>' +
+    '<div class="row"><button class="btn" id="ad-meeting-save">Save call</button>' +
+    '<button class="btn secondary" id="ad-meeting-clear">Clear call</button></div></div>' +
+
+    '<div class="card"><h3>📚 Set current pick</h3>' +
+    '<p class="muted">Now reading: <b>' + esc(book ? book.title : "—") + "</b>" +
+      (pick ? " (" + esc(monthLabel(pick.month)) + ", " + (pick.total_chapters||"?") + " chapters)" : "") + "</p>" +
+    '<label>Book</label><select id="ad-book">' +
+      sorted.map(b => '<option value="' + b.id + '"' + (book && b.id===book.id?" selected":"") + ">" +
+        esc(b.title) + " — " + esc(b.author) + "</option>").join("") + "</select>" +
+    '<div class="grid two"><div><label>Month</label><input type="month" id="ad-month" value="' +
+      esc(pick ? pick.month : state.month) + '"></div>' +
+    '<div><label>Total chapters</label><input type="number" id="ad-chapters" min="1" value="' +
+      esc(pick && pick.total_chapters ? pick.total_chapters : "") + '"></div></div>' +
+    '<p><button class="btn" id="ad-pick-save">Make this the current pick</button></p>' +
+    '<hr style="border:0;border-top:1px dashed var(--line)">' +
+    '<p><button class="btn secondary" id="ad-finish">Mark current pick finished</button></p></div>' +
+
+    '<div class="card"><h3>🗳️ Start next month</h3>' +
+    '<p class="muted">Takes the top 3 unpicked books from the ' + esc(monthLabel(state.month)) +
+    ' vote and carries them — with their votes pre-filled — into ' + esc(monthLabel(nextMonth(state.month))) +
+    '. The leaderboard resets when the new month begins. Run this once, near the end of the month, after the winning book is set as the current pick.</p>' +
+    '<button class="btn accent" id="ad-next-month">Start ' + esc(monthLabel(nextMonth(state.month))) + "</button></div>";
+
+  document.getElementById("ad-meeting-save").onclick = async () => {
+    const v = document.getElementById("ad-meeting").value;
+    const link = document.getElementById("ad-link").value.trim();
+    await saveSettings({
+      next_meeting_at: v ? new Date(v).toISOString() : null,
+      meeting_link: link || null
+    }, "Video call saved 📞");
+  };
+  document.getElementById("ad-meeting-clear").onclick = () =>
+    saveSettings({next_meeting_at: null, meeting_link: null}, "Video call cleared");
+  document.getElementById("ad-pick-save").onclick = setCurrentPick;
+  document.getElementById("ad-finish").onclick = markFinished;
+  document.getElementById("ad-next-month").onclick = startNextMonth;
+}
+async function saveSettings(patch, msg){
+  try {
+    const rows = await api("club_settings?id=eq.1", {method:"PATCH",
+      headers:{"Prefer":"return=representation"},
+      body: Object.assign({}, patch, {updated_at: new Date().toISOString()})});
+    if (rows && rows[0]) state.settings = rows[0];
+    toast(msg);
+    await loadAll(); renderAll();
+  } catch(e){ toast("Couldn't save: " + e.message, true); }
+}
+async function setCurrentPick(){
+  const bookId = document.getElementById("ad-book").value;
+  const month = document.getElementById("ad-month").value || state.month;
+  const chapters = Number(document.getElementById("ad-chapters").value) || null;
+  const book = state.bookById[bookId];
+  if (!confirm("Make “" + book.title + "” the current pick for " + monthLabel(month) + "?")) return;
+  try {
+    const existing = state.picks.find(p => p.month === month);
+    if (existing){
+      await api("club_picks?id=eq." + existing.id, {method:"PATCH",
+        body: {book_id: bookId, status: "reading", total_chapters: chapters}});
+    } else {
+      await api("club_picks", {method:"POST",
+        body: {month, book_id: bookId, status: "reading", total_chapters: chapters}});
+    }
+    await api("club_settings?id=eq.1", {method:"PATCH",
+      body: {current_book_id: bookId, updated_at: new Date().toISOString()}});
+    toast("Now reading “" + book.title + "” 📚");
+    await loadAll(); renderAll(); goPage("home");
+  } catch(e){ toast("Couldn't set pick: " + e.message, true); }
+}
+async function markFinished(){
+  const pick = currentPick(), book = currentBook();
+  if (!pick){ toast("No current pick to finish", true); return; }
+  if (!confirm("Mark “" + (book ? book.title : "current pick") + "” finished?")) return;
+  try {
+    await api("club_picks?id=eq." + pick.id, {method:"PATCH", body: {status: "finished"}});
+    toast("Marked finished 🏁 Set the next pick above when you're ready.");
+    await loadAll(); renderAll();
+  } catch(e){ toast("Couldn't mark finished: " + e.message, true); }
+}
+async function startNextMonth(){
+  const target = nextMonth(state.month);
+  const pickedIds = new Set(state.picks.map(p => p.book_id));
+  const tally = {};
+  state.votes.forEach(v => { if (!pickedIds.has(v.book_id)) tally[v.book_id] = (tally[v.book_id]||0) + 1; });
+  const top = Object.entries(tally).sort((a,b) => b[1]-a[1]).slice(0,3).map(([id]) => id);
+  if (!top.length){ toast("No unpicked books have votes yet this month", true); return; }
+  const names = top.map(id => state.bookById[id] ? state.bookById[id].title : id).join(", ");
+  if (!confirm("Carry these into " + monthLabel(target) + " with their votes pre-filled?\n\n" + names)) return;
+  const body = {
+    month: target, source_month: state.month, book_ids: top,
+    carried_votes: state.votes.filter(v => top.includes(v.book_id))
+      .map(v => ({sister: v.sister, book_id: v.book_id}))
+  };
+  try {
+    const existing = await api("monthly_carryovers?select=month&month=eq." + target);
+    if (existing.length){
+      if (!confirm(monthLabel(target) + " already has carryovers. Replace them?")) return;
+      await api("monthly_carryovers?month=eq." + target, {method:"PATCH", body});
+    } else {
+      await api("monthly_carryovers", {method:"POST", body});
+    }
+    toast("Carried into " + monthLabel(target) + " 🗳️");
+  } catch(e){ toast("Couldn't start next month: " + e.message, true); }
+}
+
+/* ---------- boot ---------- */
+function renderAll(){
+  renderHome(); renderLibrary(); renderVote();
+  renderProgress(); renderDiscussion(); renderAdmin();
+}
+(async function boot(){
+  renderSisterBar();
+  try {
+    await loadAll();
+    document.getElementById("loading").remove();
+    document.getElementById("page-home").classList.add("on");
+    renderAll();
+    if (!state.sister) toast("Welcome! Pick your name up top 💙");
+  } catch(e){
+    document.getElementById("loading").innerHTML =
+      "Couldn't load the book club data (" + esc(e.message) + ").<br>Check your connection and refresh.";
+  }
+})();
+</script>
+</body>
+</html>
